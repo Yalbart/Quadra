@@ -39,7 +39,7 @@ void Neprijatelj::update(float deltaTime){
 }
 void Neprijatelj::render(Renderer& renderer) {
 	Texture& tex = tekstura ? *tekstura : renderer.getUmetnuTeksturu();
-	renderer.drawSprite(tex, poz, vel,vec3(1.0f,0.0f,0.0f));
+	renderer.drawSprite(tex, poz, vel,vec3(1.0f));
 }
 void Neprijatelj::kolizija(Igrac* igrac) {
 	igrac->setRip(true);

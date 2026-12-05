@@ -140,7 +140,7 @@ void Igra::napraviProzor(int argc, char** argv) {
 	glutInitWindowSize(sirinaProz, visinaProz);
 	glutCreateWindow("TMQuadro");
 	//glutFullScreen();
-	glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
+	glClearColor(0.28f, 0.22f, 0.20f, 1.0f);
 
 	GLenum glew = glewInit();
 	if (glew != GLEW_OK) {

@@ -140,7 +140,7 @@ void Nivo::ucitajKvadrant() {
 			//bodlje i pomerajuce platforme u 2. i 3. redu
 			else if (i != 15) {
 				if (j == 3)
-					k1->dodajObjekat(new Neprijatelj(vec2(horpomeraj * i, verpomeraj * j), vec2(sk / 16.0f, vk / 12.0f), Kretanje::Horizontalno, 0.0f, 0.0f));
+					k1->dodajObjekat(new Neprijatelj(vec2(horpomeraj * i, verpomeraj * j), vec2(sk / 16.0f, vk / 12.0f), Kretanje::Horizontalno, 0.0f, 0.0f,resursi,"teksture/kiselina.png"));
 				if (j == 2) {
 					if (i != 11 && i != 14)
 						k1->dodajObjekat(new Platforma(vec2(horpomeraj * i, verpomeraj * j), vec2(sk / 16.0f, vk / 32.0f), Kretanje::Horizontalno, 25.0f, horpomeraj,1, resursi, "teksture/zemljaq4v.png"));
@@ -160,7 +160,7 @@ void Nivo::ucitajKvadrant() {
 		//red broj 4, prvi red cevki sa kapljicama
 		if (i == 2 || i == 4 || i == 5 || i == 7 || i == 9 || i == 12) {
 			k1->dodajObjekat(new Neprijatelj(vec2(horpomeraj * i + sk / 32.0f - 6.0f, verpomeraj * 4), vec2(12.0f, 12.0f), Kretanje::Vertikalno, 50.0f, vk / 6.0f, true));
-			k1->dodajObjekat(new Platforma(vec2(horpomeraj * i, verpomeraj * 4), vec2(sk / 16.0f, vk / 24.0f)));
+			k1->dodajObjekat(new Platforma(vec2(horpomeraj * i, verpomeraj * 4), vec2(sk / 16.0f, vk / 24.0f),resursi,"teksture/zemljaq4v.png"));
 		}
 
 		//redovi 6 i 7 platforme kockice, takodje merdevine za nizi nivo
@@ -183,7 +183,7 @@ void Nivo::ucitajKvadrant() {
 			else
 				brzinaKaplj += 15.0f;
 			k1->dodajObjekat(new Neprijatelj(vec2(horpomeraj * i + sk / 32.0f - 6.0f, verpomeraj * 8), vec2(12.0f, 12.0f), Kretanje::Vertikalno, brzinaKaplj, vk / 4.0f, true));
-			k1->dodajObjekat(new Platforma(vec2(horpomeraj * i, verpomeraj * 8), vec2(sk / 16.0f, vk / 24.0f)));
+			k1->dodajObjekat(new Platforma(vec2(horpomeraj * i, verpomeraj * 8), vec2(sk / 16.0f, vk / 24.0f),resursi,"teksture/zemljaq4v.png"));
 		}
 
 		//redovi 9 i 10 platforme kockice
@@ -199,21 +199,21 @@ void Nivo::ucitajKvadrant() {
 	}
 
 		//merdevine 2. i 3. red
-		Platforma* prviRedPlatf = new Platforma(vec2(horpomeraj * 15, verpomeraj * 2), vec2(sk / 16.0f, vk / 32.0f), resursi, "teksture/zemljaq1.png");
+		Platforma* prviRedPlatf = new Platforma(vec2(horpomeraj * 15, verpomeraj * 2), vec2(sk / 16.0f, vk / 32.0f), resursi, "teksture/zemljaq4v.png");
 		prviRedPlatf->vrhMerdevina(true);
 		Merdevine* prviRedMerdev = new Merdevine(vec2(horpomeraj * 15 + 5.0f, verpomeraj * 2), vec2(sk / 20.0f, vk / 3.0f), resursi, "teksture/merdevine3.png");
 		k1->dodajObjekat(prviRedMerdev);
 		k1->dodajObjekat(prviRedPlatf);
 
 		//merdevine 9. red broj 1
-		Platforma* treciRedPlatf1 = new Platforma(vec2(horpomeraj * 4, verpomeraj * 9), vec2(sk / 16.0f, vk / 32.0f), resursi, "teksture/zemljaq1.png");
+		Platforma* treciRedPlatf1 = new Platforma(vec2(horpomeraj * 4, verpomeraj * 9), vec2(sk / 16.0f, vk / 32.0f), resursi, "teksture/zemljaq4v.png");
 		treciRedPlatf1->vrhMerdevina(true);
 		Merdevine* treciRedMerdev1 = new Merdevine(vec2(horpomeraj * 4 + 5.0f, verpomeraj * 9), vec2(sk / 20.0f, vk / 6.0f),resursi, "teksture/merdevine.png");
 		k1->dodajObjekat(treciRedMerdev1);
 		k1->dodajObjekat(treciRedPlatf1);
 
 		//merdevine 9. red broj 2
-		Platforma* treciRedPlatf2 = new Platforma(vec2(horpomeraj * 13, verpomeraj * 9), vec2(sk / 16.0f, vk / 32.0f), resursi, "teksture/zemljaq1.png");
+		Platforma* treciRedPlatf2 = new Platforma(vec2(horpomeraj * 13, verpomeraj * 9), vec2(sk / 16.0f, vk / 32.0f), resursi, "teksture/zemljaq4v.png");
 		treciRedPlatf2->vrhMerdevina(true);
 		Merdevine* treciRedMerdev2 = new Merdevine(vec2(horpomeraj * 13 + 5.0f, verpomeraj * 9), vec2(sk / 20.0f, vk / 6.0f), resursi, "teksture/merdevine.png");
 		k1->dodajObjekat(treciRedMerdev2);

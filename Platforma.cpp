@@ -33,6 +33,17 @@ Platforma::Platforma(vec2 poz, vec2 vel, Kretanje kretanje, float brzina, float 
 	this->resetPoz = resetPoz;
 }
 
+//11.2026. dinamicna platforma konstruktor sa teksturom
+Platforma::Platforma(vec2 poz, vec2 vel, Kretanje kretanje, float brzina, float opseg, int smer, Menadzer* resursi, const std::string& putanjaTeksture, bool resetPoz) : Objekat(poz, vel), tip(TipPlatforme::dinamicna), kretanje(kretanje) {
+	this->brzina = brzina;
+	this->opseg = opseg;
+	this->predjenaDistanca = 0.0f;
+	this->smer = smer;
+	this->pocPoz = poz;
+	this->resetPoz = resetPoz;
+	tekstura = &resursi->getTexture(putanjaTeksture);
+}
+
 void Platforma::update(float deltaTime) {
 	if (tip == TipPlatforme::staticna) return;
 	float pokret = brzina * smer * deltaTime;

@@ -12,6 +12,8 @@ public:
 	Platforma(vec2 poz, vec2 vel, Menadzer* resursi, const std::string& putanjaTeksture);
 
 	Platforma(vec2 poz, vec2 vel, Kretanje kretanje,float brzina, float opseg, int smer,bool resetPoz = false);//dodaj kretanje kao zaseban header
+	Platforma(vec2 poz, vec2 vel, Kretanje kretanje, float brzina, float opseg, int smer, Menadzer* resursi, const std::string& putanjaTeksture, bool resetPoz = false); // 11.2026. OBRATITI PAZNJU, DEFAULT VREDNOST MORA NA KRAJ, TO JE RESETPOZ U OVOM SLUCAJU
+
 
 	void update(float deltaTime) override;
 	void render(Renderer& renderer) override;

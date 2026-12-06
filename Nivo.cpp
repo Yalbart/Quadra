@@ -252,9 +252,9 @@ void Nivo::ucitajKvadrant() {
 		//crvici
 		for (int i = 5; i < 14; i++) {
 			if (i % 2 == 0)
-				k2->dodajObjekat(new Neprijatelj(vec2(k2p.x + horpomeraj * i + horpomeraj * 0.5f, k2p.y + verpomeraj * 8), vec2(horpomeraj * 0.1f, verpomeraj), Kretanje::Vertikalno, 90.0f, verpomeraj * 3.5f, true, -1));
+				k2->dodajObjekat(new Neprijatelj(vec2(k2p.x + horpomeraj * i + horpomeraj * 0.5f, k2p.y + verpomeraj * 8), vec2(horpomeraj * 0.1f, verpomeraj), Kretanje::Vertikalno, 90.0f, verpomeraj * 3.5f,resursi,"teksture/crv.png", true, -1));
 			else
-				k2->dodajObjekat(new Neprijatelj(vec2(k2p.x + horpomeraj * i + horpomeraj * 0.33f, k2p.y + verpomeraj * 4 + 5.0f), vec2(horpomeraj * 0.3f, verpomeraj), Kretanje::Vertikalno, 70.0f, verpomeraj * 3.5f-5.0f, true));
+				k2->dodajObjekat(new Neprijatelj(vec2(k2p.x + horpomeraj * i + horpomeraj * 0.33f, k2p.y + verpomeraj * 4 + 5.0f), vec2(horpomeraj * 0.3f, verpomeraj), Kretanje::Vertikalno, 70.0f, verpomeraj * 3.5f-5.0f,resursi,"teksture/crvn.png", true));
 		}
 
 		//brzi ljuti crveni mrav
@@ -282,21 +282,21 @@ void Nivo::ucitajKvadrant() {
 		k2->dodajObjekat(new Platforma(vec2(k2p.x + horpomeraj * 2, k2p.y + verpomeraj * 6), vec2(horpomeraj, verpomeraj), resursi, "teksture/zemljaq2.png"));
 
 		//pomerajuca platforma/lift na pocetku kvadranta
-		k2->dodajObjekat(new Platforma(vec2(k2p.x + horpomeraj, k2p.y + verpomeraj * 9),vec2(horpomeraj,verpomeraj*0.5f),Kretanje::Vertikalno,100.0f,verpomeraj*7+verpomeraj/2,-1,true));
+		k2->dodajObjekat(new Platforma(vec2(k2p.x + horpomeraj, k2p.y + verpomeraj * 9),vec2(horpomeraj,verpomeraj*0.5f),Kretanje::Vertikalno,100.0f,verpomeraj*7+verpomeraj/2,-1,resursi,"teksture/zemljaq4v.png", true));
 
 		//merdevine u redu br j==7
 		k2->dodajObjekat(new Merdevine(vec2(k2p.x + horpomeraj * 14 + 5.0f, k2p.y + verpomeraj * 7), vec2(sk / 20.0f, vk / 6.0f),resursi, "teksture/merdevine3.png"));
 	
 		//merdevine i njihove platforme u redu 10
-		Platforma* prveMerdevPlatf = new Platforma(vec2(k2p.x + horpomeraj * 14,k2p.y+ verpomeraj * 10), vec2(horpomeraj, vk / 32.0f), resursi, "teksture/zemljaq2.png");
+		Platforma* prveMerdevPlatf = new Platforma(vec2(k2p.x + horpomeraj * 14,k2p.y+ verpomeraj * 10), vec2(horpomeraj, vk / 32.0f), resursi, "teksture/zemljaq4v.png");
 		prveMerdevPlatf->vrhMerdevina(true);
 		Merdevine* prveMerdev2k = new Merdevine(vec2(k2p.x+ horpomeraj * 14 + 5.0f,k2p.y+ verpomeraj * 10), vec2(sk / 20.0f, verpomeraj), resursi, "teksture/merdevine.png");
 	
-		Platforma* drugeMerdevPlatf = new Platforma(vec2(k2p.x + horpomeraj * 10, k2p.y + verpomeraj * 10), vec2(horpomeraj, vk / 32.0f), resursi, "teksture/zemljaq2.png");
+		Platforma* drugeMerdevPlatf = new Platforma(vec2(k2p.x + horpomeraj * 10, k2p.y + verpomeraj * 10), vec2(horpomeraj, vk / 32.0f), resursi, "teksture/zemljaq4v.png");
 		drugeMerdevPlatf->vrhMerdevina(true);
 		Merdevine* drugeMerdev2k = new Merdevine(vec2(k2p.x + horpomeraj * 10 + 5.0f, k2p.y + verpomeraj * 10), vec2(sk / 20.0f, verpomeraj), resursi, "teksture/merdevine.png");
 
-		Platforma* treceMerdevPlatf = new Platforma(vec2(k2p.x + horpomeraj * 6, k2p.y + verpomeraj * 10), vec2(horpomeraj, vk / 32.0f), resursi, "teksture/zemljaq2.png");
+		Platforma* treceMerdevPlatf = new Platforma(vec2(k2p.x + horpomeraj * 6, k2p.y + verpomeraj * 10), vec2(horpomeraj, vk / 32.0f), resursi, "teksture/zemljaq4v.png");
 		treceMerdevPlatf->vrhMerdevina(true);
 		Merdevine* treceMerdev2k = new Merdevine(vec2(k2p.x + horpomeraj * 6 + 5.0f, k2p.y + verpomeraj * 10), vec2(sk / 20.0f, verpomeraj), resursi, "teksture/merdevine.png");
 
@@ -313,7 +313,7 @@ void Nivo::ucitajKvadrant() {
 		k2->dodajObjekat(treceMerdevPlatf);
 
 		//portal/cevka za kraj drugog i pocetak treceg kvadranta!
-		Portal* portal1 = new Portal(vec2(k2p.x+horpomeraj,k2p.y+verpomeraj*11+verpomeraj*0.66f),vec2(horpomeraj,verpomeraj/3.0f),vec2(k3p.x+horpomeraj*14+horpomeraj/4.0f,k3p.y+verpomeraj*10));
+		Portal* portal1 = new Portal(vec2(k2p.x+horpomeraj,k2p.y+verpomeraj*11+verpomeraj*0.33f),vec2(horpomeraj,verpomeraj/1.5f),vec2(k3p.x+horpomeraj*14+horpomeraj/4.0f,k3p.y+verpomeraj*10),resursi,"teksture/portal.png");
 		k2->dodajObjekat(portal1);
 
 		//cilj/sir drugi kvadrant
@@ -335,6 +335,8 @@ void Nivo::ucitajKvadrant() {
 					k3->dodajObjekat(new Platforma(vec2(k3p.x + horpomeraj * i+horpomeraj/4, k3p.y + verpomeraj * j), vec2(horpomeraj/2, verpomeraj), resursi, "teksture/zemljaq3.png"));
 				if((j==9 || j==10)&&(i==6 || i==7 || i== 11 || i==13))
 					k3->dodajObjekat(new Platforma(vec2(k3p.x + horpomeraj * i, k3p.y + verpomeraj * j), vec2(horpomeraj, verpomeraj), resursi, "teksture/zemljaq3.png"));
+				if(j==0 && i==1)
+					k3->dodajObjekat(new Platforma(vec2(k3p.x + horpomeraj * i, k3p.y + verpomeraj * j), vec2(horpomeraj, verpomeraj), resursi, "teksture/zemljaq4v.png"));
 
 				//stalagmiti... kao neprijatelji!
 				if ((j == 9 && (i == 1 || i == 2 || i == 12)) || (j==7 && (i==6 || i==7 || i==11 || i==13)))
@@ -350,10 +352,10 @@ void Nivo::ucitajKvadrant() {
 
 				//merdevine...
 				if ((i == 5 || i == 12) && j == 4)
-					k3->dodajObjekat(new Merdevine(vec2(k3p.x + horpomeraj * i +5.0f, k3p.y + verpomeraj * j), vec2(sk / 20.0f, verpomeraj * 3)));
+					k3->dodajObjekat(new Merdevine(vec2(k3p.x + horpomeraj * i +5.0f, k3p.y + verpomeraj * j), vec2(sk / 20.0f, verpomeraj * 3),resursi,"teksture/merdevine3.png"));
 				if(j==4 && (i==3 || i==8 || i==10 || i==14))
-					k3->dodajObjekat(new Merdevine(vec2(k3p.x + horpomeraj * i + 5.0f, k3p.y + verpomeraj * j), vec2(sk / 20.0f, verpomeraj * 7)));
-				Merdevine* merdevKraj3k = new Merdevine(vec2(k3p.x + horpomeraj + 5.0f, k3p.y + verpomeraj * 2), vec2(sk / 20.0f, verpomeraj * 7));
+					k3->dodajObjekat(new Merdevine(vec2(k3p.x + horpomeraj * i + 5.0f, k3p.y + verpomeraj * j), vec2(sk / 20.0f, verpomeraj * 7),resursi,"teksture/merdevine7.png"));
+				Merdevine* merdevKraj3k = new Merdevine(vec2(k3p.x + horpomeraj + 5.0f, k3p.y + verpomeraj * 2), vec2(sk / 20.0f, verpomeraj * 7),resursi,"teksture/merdevine7.png");
 				k3->dodajObjekat(merdevKraj3k);
 			}
 
@@ -369,7 +371,7 @@ void Nivo::ucitajKvadrant() {
 
 			//dopuna jedne rupe u zidu skroz desno i jedne male merdevinice za game balans..
 			k3->dodajObjekat(new Platforma(vec2(k3p.x + horpomeraj * 15, k3p.y + verpomeraj * 2), vec2(horpomeraj, verpomeraj), resursi, "teksture/zemljaq3.png"));
-			k3->dodajObjekat(new Merdevine(vec2(k3p.x + horpomeraj * 8 + 5.0f, k3p.y + verpomeraj * 3), vec2(sk / 20.0f, verpomeraj)));
+			k3->dodajObjekat(new Merdevine(vec2(k3p.x + horpomeraj * 8 + 5.0f, k3p.y + verpomeraj * 3), vec2(sk / 20.0f, verpomeraj),resursi,"teksture/merdevine.png"));
 
 			//i za kraj sir treceg kvadranta.. bravo ako ste stigli dovde!
 			
@@ -410,12 +412,12 @@ void Nivo::ucitajKvadrant() {
 			k4->dodajObjekat(new Platforma(vec2(k4p.x + horpomeraj * 10, k4p.y), vec2(horpomeraj, verpomeraj), resursi, "teksture/zemljaq4.png"));
 
 			//jedna tanja platforma kod ulaza..
-			k4->dodajObjekat(new Platforma(vec2(k4p.x + horpomeraj * 15.0f, k4p.y + verpomeraj * 3.0f), vec2(horpomeraj, verpomeraj / 3.0f), resursi, "teksture/zemljaq4.png"));
+			k4->dodajObjekat(new Platforma(vec2(k4p.x + horpomeraj * 15.0f, k4p.y + verpomeraj * 3.0f), vec2(horpomeraj, verpomeraj / 3.0f), resursi, "teksture/zemljaq4v.png"));
 
 			//poluplatforme, izgledace kao cevi
 			//prvo dve najtanje na vrhu..
 			Platforma* cevTanka1 = new Platforma(vec2(k4p.x+horpomeraj*4.0f,k4p.y+verpomeraj),vec2(horpomeraj*6.0f,verpomeraj/4.0f), resursi, "teksture/zemljaq4.png");
-			Platforma* cevTanka2 = new Platforma(vec2(k4p.x + horpomeraj * 2.0f, k4p.y + verpomeraj*2.0f + verpomeraj *0.75f), vec2(horpomeraj * 6.0f, verpomeraj / 4.0f), resursi, "teksture/zemljaq4.png");
+			Platforma* cevTanka2 = new Platforma(vec2(k4p.x + horpomeraj * 3.0f, k4p.y + verpomeraj*2.0f + verpomeraj *0.75f), vec2(horpomeraj * 5.0f, verpomeraj / 4.0f), resursi, "teksture/zemljaq4.png");
 			k4->dodajObjekat(cevTanka1);
 			k4->dodajObjekat(cevTanka2);
 			//pa onda jedna malo nize..
@@ -425,9 +427,9 @@ void Nivo::ucitajKvadrant() {
 			Platforma* cevSrednja = new Platforma(vec2(k4p.x + horpomeraj * 5.0f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj * 3.0f, verpomeraj / 2.0f), resursi, "teksture/zemljaq4.png");
 			k4->dodajObjekat(cevSrednja);
 			//i tri vertikalne..
-			Platforma* cevVert1 = new Platforma(vec2(k4p.x + horpomeraj * 10.0f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj / 2.0f, verpomeraj * 6.0f), resursi, "teksture/zemljaq4.png");
-			Platforma* cevVert2 = new Platforma(vec2(k4p.x + horpomeraj * 12.0f+horpomeraj*0.375f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj / 4.0f, verpomeraj * 6.0f), resursi, "teksture/zemljaq4.png");
-			Platforma* cevVert3 = new Platforma(vec2(k4p.x + horpomeraj * 14.0f+ horpomeraj * 0.375f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj / 4.0f, verpomeraj * 6.0f), resursi, "teksture/zemljaq4.png");
+			Platforma* cevVert1 = new Platforma(vec2(k4p.x + horpomeraj * 10.0f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj / 2.0f, verpomeraj * 6.0f), resursi, "teksture/zemljaq4v3.png");
+			Platforma* cevVert2 = new Platforma(vec2(k4p.x + horpomeraj * 12.0f+horpomeraj*0.375f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj / 4.0f, verpomeraj * 6.0f), resursi, "teksture/zemljaq4v3.png");
+			Platforma* cevVert3 = new Platforma(vec2(k4p.x + horpomeraj * 14.0f+ horpomeraj * 0.375f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj / 4.0f, verpomeraj * 6.0f), resursi, "teksture/zemljaq4v3.png");
 			k4->dodajObjekat(cevVert1);
 			k4->dodajObjekat(cevVert2);
 			k4->dodajObjekat(cevVert3);
@@ -464,13 +466,13 @@ void Nivo::ucitajKvadrant() {
 			k4->dodajObjekat(maliKanap6);
 
 			//I ZA KRAJ PORTALIII! IMA IH SVEGA 7!!! Zovem ih cevka ovde jer ce izgledati kao da igrac udje u cevku i izadje na drugu
-			Portal* cevka1 = new Portal(vec2(k4p.x+horpomeraj*15.0f,k4p.y+verpomeraj*2.0f),vec2(horpomeraj/4.0f,verpomeraj),vec2(k4p.x+horpomeraj*12.0f+horpomeraj/4.0f, k4p.y+verpomeraj+verpomeraj/4.0f));
-			Portal* cevka2 = new Portal(vec2(k4p.x + horpomeraj * 11.0f, k4p.y + verpomeraj * 4.0f), vec2(horpomeraj, verpomeraj/4.0f), vec2(k4p.x+horpomeraj * 11.0f + horpomeraj / 4.0f, k4p.y+verpomeraj*5.0f + verpomeraj / 4.0f));
-			Portal* cevka3 = new Portal(vec2(k4p.x + horpomeraj * 11.0f, k4p.y + verpomeraj * 10.0f + verpomeraj*0.75f), vec2(horpomeraj, verpomeraj/4.0f), vec2(k4p.x+horpomeraj * 15.0f + horpomeraj / 4.0f, k4p.y+verpomeraj * 10.0f));
-			Portal* cevka4 = new Portal(vec2(k4p.x + horpomeraj * 15.0f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj, verpomeraj/4.0f), vec2(k4p.x+ horpomeraj * 13.0f + horpomeraj / 4.0f, k4p.y+ verpomeraj *5.0f + verpomeraj / 4.0f));
-			Portal* cevka5 = new Portal(vec2(k4p.x + horpomeraj * 13.0f, k4p.y + verpomeraj * 10.0f + verpomeraj*0.75f), vec2(horpomeraj, verpomeraj/4.0f), vec2(k4p.x+ horpomeraj * 9.0f + horpomeraj / 4.0f, k4p.y+ verpomeraj / 4.0f));
-			Portal* cevka6 = new Portal(vec2(k4p.x + horpomeraj * 6.0f, k4p.y + verpomeraj * 4.0f+verpomeraj*0.75f), vec2(horpomeraj, verpomeraj/4.0f), vec2(k4p.x+ horpomeraj + horpomeraj / 4.0f, k4p.y+ verpomeraj*10.0f + verpomeraj / 4.0f));
-			Portal* cevka7 = new Portal(vec2(k4p.x + horpomeraj * 8.0f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj, verpomeraj/4.0f), vec2(k4p.x +horpomeraj + horpomeraj / 4.0f, k4p.y+ verpomeraj + verpomeraj / 4.0f));
+			Portal* cevka1 = new Portal(vec2(k4p.x+horpomeraj*15.0f,k4p.y+verpomeraj*2.0f),vec2(horpomeraj/1.5f,verpomeraj),vec2(k4p.x+horpomeraj*12.0f+horpomeraj/4.0f, k4p.y+verpomeraj+verpomeraj/4.0f),resursi,"teksture/portalv.png");
+			Portal* cevka2 = new Portal(vec2(k4p.x + horpomeraj * 11.0f, k4p.y + verpomeraj * 4.33f), vec2(horpomeraj, verpomeraj/1.5f), vec2(k4p.x+horpomeraj * 11.0f + horpomeraj / 4.0f, k4p.y+verpomeraj*5.0f + verpomeraj / 4.0f), resursi, "teksture/portal.png");
+			Portal* cevka3 = new Portal(vec2(k4p.x + horpomeraj * 11.0f, k4p.y + verpomeraj * 10.0f + verpomeraj*0.75f), vec2(horpomeraj, verpomeraj/4.0f), vec2(k4p.x+horpomeraj * 15.0f + horpomeraj / 4.0f, k4p.y+verpomeraj * 10.0f), resursi, "teksture/portal.png");
+			Portal* cevka4 = new Portal(vec2(k4p.x + horpomeraj * 15.0f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj, verpomeraj/4.0f), vec2(k4p.x+ horpomeraj * 13.0f + horpomeraj / 4.0f, k4p.y+ verpomeraj *5.0f + verpomeraj / 4.0f), resursi, "teksture/portaln.png");
+			Portal* cevka5 = new Portal(vec2(k4p.x + horpomeraj * 13.0f, k4p.y + verpomeraj * 10.0f + verpomeraj*0.75f), vec2(horpomeraj, verpomeraj/4.0f), vec2(k4p.x+ horpomeraj * 9.0f + horpomeraj / 4.0f, k4p.y+ verpomeraj / 4.0f), resursi, "teksture/portal.png");
+			Portal* cevka6 = new Portal(vec2(k4p.x + horpomeraj * 6.0f, k4p.y + verpomeraj * 4.33f), vec2(horpomeraj, verpomeraj/1.5f), vec2(k4p.x+ horpomeraj + horpomeraj / 4.0f, k4p.y+ verpomeraj*10.0f + verpomeraj / 4.0f), resursi, "teksture/portal.png");
+			Portal* cevka7 = new Portal(vec2(k4p.x + horpomeraj * 8.0f, k4p.y + verpomeraj * 5.0f), vec2(horpomeraj, verpomeraj/4.0f), vec2(k4p.x +horpomeraj + horpomeraj / 4.0f, k4p.y+ verpomeraj + verpomeraj / 4.0f), resursi, "teksture/portaln.png");
 
 			k4->dodajObjekat(cevka1);
 			k4->dodajObjekat(cevka2);

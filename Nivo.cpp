@@ -113,7 +113,7 @@ void Nivo::ucitajKvadrant() {
 	Kvadrant* k4 = new Kvadrant(renderer, resursi, k4p); //dole levo
 
 	//gore levo pocinje igrac
-	igrac = new Igrac(vec2(horpomeraj, verpomeraj*1.0f), vec2(sk/32.0f, vk/24.0f));
+	igrac = new Igrac(vec2(horpomeraj, verpomeraj*1.0f), vec2(sk/32.0f, vk/24.0f),resursi,"teksture/miso.png");
 	k1->setujIgraca(igrac);
 	k2->setujIgraca(igrac);
 	k3->setujIgraca(igrac);
@@ -159,7 +159,7 @@ void Nivo::ucitajKvadrant() {
 
 		//red broj 4, prvi red cevki sa kapljicama
 		if (i == 2 || i == 4 || i == 5 || i == 7 || i == 9 || i == 12) {
-			k1->dodajObjekat(new Neprijatelj(vec2(horpomeraj * i + sk / 32.0f - 6.0f, verpomeraj * 4), vec2(12.0f, 12.0f), Kretanje::Vertikalno, 50.0f, vk / 6.0f, true));
+			k1->dodajObjekat(new Neprijatelj(vec2(horpomeraj * i + sk / 32.0f - 6.0f, verpomeraj * 4), vec2(12.0f, 12.0f), Kretanje::Vertikalno, 50.0f, vk / 6.0f,resursi,"teksture/kapljicaz.png", true));
 			k1->dodajObjekat(new Platforma(vec2(horpomeraj * i, verpomeraj * 4), vec2(sk / 16.0f, vk / 24.0f),resursi,"teksture/zemljaq4v.png"));
 		}
 
@@ -182,7 +182,7 @@ void Nivo::ucitajKvadrant() {
 				brzinaKaplj += 12.5f;
 			else
 				brzinaKaplj += 15.0f;
-			k1->dodajObjekat(new Neprijatelj(vec2(horpomeraj * i + sk / 32.0f - 6.0f, verpomeraj * 8), vec2(12.0f, 12.0f), Kretanje::Vertikalno, brzinaKaplj, vk / 4.0f, true));
+			k1->dodajObjekat(new Neprijatelj(vec2(horpomeraj * i + sk / 32.0f - 6.0f, verpomeraj * 8), vec2(12.0f, 12.0f), Kretanje::Vertikalno, brzinaKaplj, vk / 4.0f,resursi,"teksture/kapljicaz.png", true));
 			k1->dodajObjekat(new Platforma(vec2(horpomeraj * i, verpomeraj * 8), vec2(sk / 16.0f, vk / 24.0f),resursi,"teksture/zemljaq4v.png"));
 		}
 
@@ -240,13 +240,13 @@ void Nivo::ucitajKvadrant() {
 	//! 
 		//neprijatelji drugog kvadranta... prvo mravi, pa crvici, pa na kraju veliki brzi mrav
 		//njih prvo pravim i dodajem kako bi se prvi renderovali
-		Neprijatelj* mrav1 = new Neprijatelj(vec2(k2p.x + horpomeraj * 15 , k2p.y + verpomeraj * 3 + verpomeraj / 2), vec2(horpomeraj / 2, verpomeraj / 2), Kretanje::Horizontalno, 100.0f, horpomeraj * 13, true, -1);
+		Neprijatelj* mrav1 = new Neprijatelj(vec2(k2p.x + horpomeraj * 15 , k2p.y + verpomeraj * 3 + verpomeraj / 2), vec2(horpomeraj / 2, verpomeraj / 2), Kretanje::Horizontalno, 100.0f, horpomeraj * 13,resursi,"teksture/mrav.png", true, -1);
 		k2->dodajObjekat(mrav1);
-		Neprijatelj* mrav2 = new Neprijatelj(vec2(k2p.x + horpomeraj * 15, k2p.y + verpomeraj * 3 + verpomeraj / 2), vec2(horpomeraj / 2, verpomeraj / 2), Kretanje::Horizontalno, 100.0f, horpomeraj * 13, true, -1, 3.0f * horpomeraj);
+		Neprijatelj* mrav2 = new Neprijatelj(vec2(k2p.x + horpomeraj * 15, k2p.y + verpomeraj * 3 + verpomeraj / 2), vec2(horpomeraj / 2, verpomeraj / 2), Kretanje::Horizontalno, 100.0f, horpomeraj * 13, resursi, "teksture/mrav.png", true, -1, 3.0f * horpomeraj);
 		k2->dodajObjekat(mrav2);
-		Neprijatelj* mrav3 = new Neprijatelj(vec2(k2p.x + horpomeraj * 15, k2p.y + verpomeraj * 3 + verpomeraj / 2), vec2(horpomeraj / 2, verpomeraj / 2), Kretanje::Horizontalno, 100.0f, horpomeraj * 13, true, -1, 6.0f * horpomeraj);
+		Neprijatelj* mrav3 = new Neprijatelj(vec2(k2p.x + horpomeraj * 15, k2p.y + verpomeraj * 3 + verpomeraj / 2), vec2(horpomeraj / 2, verpomeraj / 2), Kretanje::Horizontalno, 100.0f, horpomeraj * 13, resursi, "teksture/mrav.png", true, -1, 6.0f * horpomeraj);
 		k2->dodajObjekat(mrav3);
-		Neprijatelj* mrav4 = new Neprijatelj(vec2(k2p.x + horpomeraj * 15, k2p.y + verpomeraj * 3 + verpomeraj / 2), vec2(horpomeraj / 2, verpomeraj / 2), Kretanje::Horizontalno, 100.0f, horpomeraj * 13, true, -1, 9.0f * horpomeraj);
+		Neprijatelj* mrav4 = new Neprijatelj(vec2(k2p.x + horpomeraj * 15, k2p.y + verpomeraj * 3 + verpomeraj / 2), vec2(horpomeraj / 2, verpomeraj / 2), Kretanje::Horizontalno, 100.0f, horpomeraj * 13, resursi, "teksture/mrav.png", true, -1, 9.0f * horpomeraj);
 		k2->dodajObjekat(mrav4);
 
 		//crvici
@@ -258,7 +258,7 @@ void Nivo::ucitajKvadrant() {
 		}
 
 		//brzi ljuti crveni mrav
-		Neprijatelj* crveniMrav = new Neprijatelj(vec2(k2p.x+horpomeraj*14+horpomeraj/8,k2p.y+verpomeraj*10+verpomeraj/2),vec2(horpomeraj/2+horpomeraj/4, verpomeraj / 2), Kretanje::Horizontalno, 433.0f, horpomeraj * 11, false, -1);
+		Neprijatelj* crveniMrav = new Neprijatelj(vec2(k2p.x+horpomeraj*14+horpomeraj/8,k2p.y+verpomeraj*10+verpomeraj/2),vec2(horpomeraj/2+horpomeraj/4, verpomeraj / 2), Kretanje::Horizontalno, 433.0f, horpomeraj * 11, resursi, "teksture/mravc.png", false, -1);
 		k2->dodajObjekat(crveniMrav);
 
 	// 
@@ -340,13 +340,13 @@ void Nivo::ucitajKvadrant() {
 
 				//stalagmiti... kao neprijatelji!
 				if ((j == 9 && (i == 1 || i == 2 || i == 12)) || (j==7 && (i==6 || i==7 || i==11 || i==13)))
-					k3->dodajObjekat(new Neprijatelj(vec2(k3p.x + horpomeraj * i+horpomeraj/8, k3p.y + verpomeraj * j),vec2(horpomeraj/2+horpomeraj/4,verpomeraj*2.0f),Kretanje::Horizontalno,0.0f,0.0f));
+					k3->dodajObjekat(new Neprijatelj(vec2(k3p.x + horpomeraj * i+horpomeraj/8, k3p.y + verpomeraj * j),vec2(horpomeraj/2+horpomeraj/4,verpomeraj*2.0f),Kretanje::Vertikalno,0.0f,0.0f,resursi,"teksture/stalagmit.png"));
 				
 				//a gde su stalagmiti, tu su i stalaktiti! (OPASNOST! OTROVNE KAPLJICE!)
 				if (j == 2 && (i == 2 || i == 11 || i == 13)) {
-					k3->dodajObjekat(new Neprijatelj(vec2(k3p.x + horpomeraj * i + horpomeraj / 8, k3p.y + verpomeraj * j), vec2(horpomeraj / 2 + horpomeraj / 4, verpomeraj * 2.0f), Kretanje::Horizontalno, 0.0f, 0.0f));
+					k3->dodajObjekat(new Neprijatelj(vec2(k3p.x + horpomeraj * i + horpomeraj / 8, k3p.y + verpomeraj * j), vec2(horpomeraj / 2 + horpomeraj / 4, verpomeraj * 2.0f), Kretanje::Vertikalno, 0.0f, 0.0f,resursi,"teksture/stalaktit.png"));
 					if(i!=2)
-						k3->dodajObjekat(new Neprijatelj(vec2(k3p.x + horpomeraj * i + horpomeraj / 2 -6.0f, k3p.y + verpomeraj*4), vec2(12.0f, 12.0f), Kretanje::Vertikalno,70.0f,4*verpomeraj,true));
+						k3->dodajObjekat(new Neprijatelj(vec2(k3p.x + horpomeraj * i + horpomeraj / 2 -6.0f, k3p.y + verpomeraj*4), vec2(12.0f, 12.0f), Kretanje::Vertikalno,70.0f,4*verpomeraj,resursi,"teksture/kapljicap.png", true));
 
 				}
 
@@ -360,12 +360,12 @@ void Nivo::ucitajKvadrant() {
 			}
 
 			//neprijatelji 3. kvadranta, slepi misevi! Ovi piju krv!
-			Neprijatelj* velikiSismis1 = new Neprijatelj(vec2(k3p.x+horpomeraj*6+5.0f,k3p.y+verpomeraj*2),vec2(horpomeraj-10.0f,verpomeraj-25.0f),Kretanje::Vertikalno,70.0f,4*verpomeraj+25.0f,false);
-			Neprijatelj* velikiSismis2 = new Neprijatelj(vec2(k3p.x + horpomeraj * 7 + 5.0f, k3p.y + verpomeraj * 6 +25.0f), vec2(horpomeraj - 10.0f, verpomeraj - 25.0f), Kretanje::Vertikalno, 70.0f, 4 * verpomeraj+25.0f, false, -1);
+			Neprijatelj* velikiSismis1 = new Neprijatelj(vec2(k3p.x+horpomeraj*6+5.0f,k3p.y+verpomeraj*2),vec2(horpomeraj-10.0f,verpomeraj-25.0f),Kretanje::Vertikalno,70.0f,4*verpomeraj+25.0f,resursi,"teksture/sismisv.png", false);
+			Neprijatelj* velikiSismis2 = new Neprijatelj(vec2(k3p.x + horpomeraj * 7 + 5.0f, k3p.y + verpomeraj * 6 +25.0f), vec2(horpomeraj - 10.0f, verpomeraj - 25.0f), Kretanje::Vertikalno, 70.0f, 4 * verpomeraj+25.0f, resursi, "teksture/sismisv.png", false, -1);
 			k3->dodajObjekat(velikiSismis1);
 			k3->dodajObjekat(velikiSismis2);
-			Neprijatelj* brziSismis1 = new Neprijatelj(vec2(k3p.x+horpomeraj+horpomeraj*0.25f,k3p.y+verpomeraj*2),vec2(horpomeraj/2,verpomeraj*0.66f),Kretanje::Vertikalno,150.0f,6*verpomeraj,false);
-			Neprijatelj* brziSismis2 = new Neprijatelj(vec2(k3p.x + horpomeraj*3 + horpomeraj * 0.25f, k3p.y + verpomeraj * 8), vec2(horpomeraj / 2, verpomeraj * 0.66f), Kretanje::Vertikalno, 150.0f, 6 * verpomeraj, false,-1);
+			Neprijatelj* brziSismis1 = new Neprijatelj(vec2(k3p.x+horpomeraj+horpomeraj*0.25f,k3p.y+verpomeraj*2),vec2(horpomeraj/2,verpomeraj*0.66f),Kretanje::Vertikalno,150.0f,6*verpomeraj, resursi, "teksture/sismism.png",false);
+			Neprijatelj* brziSismis2 = new Neprijatelj(vec2(k3p.x + horpomeraj*3 + horpomeraj * 0.25f, k3p.y + verpomeraj * 8), vec2(horpomeraj / 2, verpomeraj * 0.66f), Kretanje::Vertikalno, 150.0f, 6 * verpomeraj, resursi, "teksture/sismism.png", false,-1);
 			k3->dodajObjekat(brziSismis1);
 			k3->dodajObjekat(brziSismis2);
 
@@ -484,45 +484,45 @@ void Nivo::ucitajKvadrant() {
 
 			//NEPRIJATELJI 4. kvadranta
 			//prvo dva mala krokodilcica, ili aligatora?
-			Neprijatelj* krokodilcic1 = new Neprijatelj(vec2(k4p.x+horpomeraj*4.0f,k4p.y+verpomeraj*6.0f+verpomeraj*0.375f),vec2(horpomeraj-horpomeraj/8.0f,verpomeraj/2.0f),Kretanje::Horizontalno,100.0f,5.0f*horpomeraj);
-			Neprijatelj* krokodilcic2 = new Neprijatelj(vec2(k4p.x + horpomeraj * 4.0f, k4p.y + verpomeraj * 10.0f + verpomeraj / 2.0f), vec2(horpomeraj-horpomeraj/8.0f, verpomeraj / 2.0f), Kretanje::Horizontalno, 100.0f, 5.0f * horpomeraj);
+			Neprijatelj* krokodilcic1 = new Neprijatelj(vec2(k4p.x+horpomeraj*4.0f,k4p.y+verpomeraj*6.0f+verpomeraj*0.375f),vec2(horpomeraj-horpomeraj/8.0f,verpomeraj/2.0f),Kretanje::Horizontalno,100.0f,5.0f*horpomeraj,resursi,"teksture/aligatorv.png");
+			Neprijatelj* krokodilcic2 = new Neprijatelj(vec2(k4p.x + horpomeraj * 4.0f, k4p.y + verpomeraj * 10.0f + verpomeraj / 2.0f), vec2(horpomeraj-horpomeraj/8.0f, verpomeraj / 2.0f), Kretanje::Horizontalno, 100.0f, 5.0f * horpomeraj, resursi, "teksture/aligatorv.png");
 			k4->dodajObjekat(krokodilcic1);
 			k4->dodajObjekat(krokodilcic2);
 
 			//pa krokodili/aligatori 3. reda
-			Neprijatelj* krokodilVeliki1 = new Neprijatelj(vec2(k4p.x,k4p.y+verpomeraj*3.0f+verpomeraj*0.25f), vec2(horpomeraj*1.0f,verpomeraj*0.75f),Kretanje::Horizontalno,90.0f,14.0f*horpomeraj,true);
-			Neprijatelj* krokodilVeliki2 = new Neprijatelj(vec2(k4p.x, k4p.y + verpomeraj * 3.0f + verpomeraj * 0.25f), vec2(horpomeraj * 1.0f, verpomeraj * 0.75f), Kretanje::Horizontalno, 90.0f, 14.0f * horpomeraj, true,1,horpomeraj*5.0f);
-			Neprijatelj* krokodilVeliki3 = new Neprijatelj(vec2(k4p.x, k4p.y + verpomeraj * 3.0f + verpomeraj * 0.25f), vec2(horpomeraj * 1.0f, verpomeraj * 0.75f), Kretanje::Horizontalno, 90.0f, 14.0f * horpomeraj, true,1,horpomeraj*10.0f);
+			Neprijatelj* krokodilVeliki1 = new Neprijatelj(vec2(k4p.x,k4p.y+verpomeraj*3.0f+verpomeraj*0.25f), vec2(horpomeraj*1.0f,verpomeraj*0.75f),Kretanje::Horizontalno,90.0f,14.0f*horpomeraj, resursi, "teksture/aligator.png",true);
+			Neprijatelj* krokodilVeliki2 = new Neprijatelj(vec2(k4p.x, k4p.y + verpomeraj * 3.0f + verpomeraj * 0.25f), vec2(horpomeraj * 1.0f, verpomeraj * 0.75f), Kretanje::Horizontalno, 90.0f, 14.0f * horpomeraj, resursi, "teksture/aligator.png", true,1,horpomeraj*5.0f);
+			Neprijatelj* krokodilVeliki3 = new Neprijatelj(vec2(k4p.x, k4p.y + verpomeraj * 3.0f + verpomeraj * 0.25f), vec2(horpomeraj * 1.0f, verpomeraj * 0.75f), Kretanje::Horizontalno, 90.0f, 14.0f * horpomeraj, resursi, "teksture/aligator.png", true,1,horpomeraj*10.0f);
 			k4->dodajObjekat(krokodilVeliki1);
 			k4->dodajObjekat(krokodilVeliki2);
 			k4->dodajObjekat(krokodilVeliki3);
 
 			//zmijice oko tankih vertikalnih cevi i njihov otrov
-			Neprijatelj* zmijicaGlava1	=	new Neprijatelj(vec2(k4p.x+horpomeraj*10.0f+horpomeraj/2.0f,k4p.y+verpomeraj*7.0f+verpomeraj/2.0f), vec2(horpomeraj/5.0f,verpomeraj/3.0f),Kretanje::Horizontalno,0.0f,0.0f);
-			Neprijatelj* zmijicaGlava3	=	new Neprijatelj(vec2(k4p.x + horpomeraj * 10.0f + horpomeraj / 2.0f, k4p.y + verpomeraj * 9.0f + verpomeraj / 2.0f), vec2(horpomeraj / 5.0f, verpomeraj / 3.0f), Kretanje::Horizontalno, 0.0f, 0.0f);
-			Neprijatelj* zmijicaGlava2	=	new Neprijatelj(vec2(k4p.x + horpomeraj * 12.0f +horpomeraj*0.25f, k4p.y + verpomeraj * 8.0f + verpomeraj / 2.0f), vec2(horpomeraj / 5.0f, verpomeraj / 3.0f), Kretanje::Horizontalno, 0.0f, 0.0f);
+			Neprijatelj* zmijicaGlava1	=	new Neprijatelj(vec2(k4p.x+horpomeraj*10.0f+horpomeraj/2.0f,k4p.y+verpomeraj*7.0f+verpomeraj/2.0f), vec2(horpomeraj/5.0f,verpomeraj/3.0f),Kretanje::Vertikalno,0.0f,0.0f, resursi, "teksture/zmijag.png");
+			Neprijatelj* zmijicaGlava3	=	new Neprijatelj(vec2(k4p.x + horpomeraj * 10.0f + horpomeraj / 2.0f, k4p.y + verpomeraj * 9.0f + verpomeraj / 2.0f), vec2(horpomeraj / 5.0f, verpomeraj / 3.0f), Kretanje::Vertikalno, 0.0f, 0.0f, resursi, "teksture/zmijag.png");
+			Neprijatelj* zmijicaGlava2	=	new Neprijatelj(vec2(k4p.x + horpomeraj * 12.0f +horpomeraj*0.25f, k4p.y + verpomeraj * 8.0f + verpomeraj / 2.0f), vec2(horpomeraj / 5.0f, verpomeraj / 3.0f), Kretanje::Vertikalno, 0.0f, 0.0f, resursi, "teksture/zmijagf.png");
 			k4->dodajObjekat(zmijicaGlava1);
 			k4->dodajObjekat(zmijicaGlava2);
 			k4->dodajObjekat(zmijicaGlava3);
-			Neprijatelj* otrovPljuca1 = new Neprijatelj(vec2(k4p.x + horpomeraj * 10.0f + horpomeraj / 2.0f, k4p.y + verpomeraj * 7.0f + verpomeraj / 2.0f),vec2(horpomeraj/5.0f,verpomeraj/6.0f),Kretanje::Horizontalno,90.0f,horpomeraj*1.875f,true,1);
-			Neprijatelj* otrovPljuca2 = new Neprijatelj(vec2(k4p.x + horpomeraj * 12.0f + horpomeraj * 0.25f, k4p.y + verpomeraj * 8.0f + verpomeraj / 2.0f), vec2(horpomeraj / 5.0f, verpomeraj / 6.0f), Kretanje::Horizontalno, 90.0f, horpomeraj * 1.875f, true, -1);
-			Neprijatelj* otrovPljuca3 = new Neprijatelj(vec2(k4p.x + horpomeraj * 10.0f + horpomeraj / 2.0f, k4p.y + verpomeraj * 9.0f + verpomeraj / 2.0f), vec2(horpomeraj / 5.0f, verpomeraj / 6.0f), Kretanje::Horizontalno, 90.0f, horpomeraj * 1.875f, true, 1);
+			Neprijatelj* otrovPljuca1 = new Neprijatelj(vec2(k4p.x + horpomeraj * 10.0f + horpomeraj / 2.0f, k4p.y + verpomeraj * 7.0f + verpomeraj / 2.0f),vec2(horpomeraj/5.0f,verpomeraj/6.0f),Kretanje::Horizontalno,90.0f,horpomeraj*1.875f, resursi, "teksture/kapljicaz.png",true,1);
+			Neprijatelj* otrovPljuca2 = new Neprijatelj(vec2(k4p.x + horpomeraj * 12.0f + horpomeraj * 0.25f, k4p.y + verpomeraj * 8.0f + verpomeraj / 2.0f), vec2(horpomeraj / 5.0f, verpomeraj / 6.0f), Kretanje::Horizontalno, 90.0f, horpomeraj * 1.875f, resursi, "teksture/kapljicaz.png", true, -1);
+			Neprijatelj* otrovPljuca3 = new Neprijatelj(vec2(k4p.x + horpomeraj * 10.0f + horpomeraj / 2.0f, k4p.y + verpomeraj * 9.0f + verpomeraj / 2.0f), vec2(horpomeraj / 5.0f, verpomeraj / 6.0f), Kretanje::Horizontalno, 90.0f, horpomeraj * 1.875f, resursi, "teksture/kapljicaz.png", true, 1);
 			k4->dodajObjekat(otrovPljuca1);
 			k4->dodajObjekat(otrovPljuca2);
 			k4->dodajObjekat(otrovPljuca3);
-			Neprijatelj* zmijica1 = new Neprijatelj(vec2(k4p.x+horpomeraj*12.0f+horpomeraj/2.0f,k4p.y+verpomeraj*6.0f+verpomeraj/2.0f),vec2(horpomeraj/1.5f,verpomeraj/3.0f),Kretanje::Horizontalno,125.0f,horpomeraj*3.0f,false,1);
-			Neprijatelj* zmijica2 = new Neprijatelj(vec2(k4p.x + horpomeraj * 16.0f -horpomeraj/1.5f, k4p.y + verpomeraj * 7.0f + verpomeraj / 2.0f), vec2(horpomeraj / 1.5f, verpomeraj / 3.0f), Kretanje::Horizontalno, 125.0f, horpomeraj * 3.0f, false, -1);
-			Neprijatelj* zmijica3 = new Neprijatelj(vec2(k4p.x + horpomeraj * 12.0f + horpomeraj / 2.0f, k4p.y + verpomeraj * 8.0f + verpomeraj / 2.0f), vec2(horpomeraj / 1.5f, verpomeraj / 3.0f), Kretanje::Horizontalno, 125.0f, horpomeraj * 3.0f, false, 1);
-			Neprijatelj* zmijica4 = new Neprijatelj(vec2(k4p.x + horpomeraj * 16.0f -horpomeraj/1.5f, k4p.y + verpomeraj * 9.0f + verpomeraj / 2.0f), vec2(horpomeraj / 1.5f, verpomeraj / 3.0f), Kretanje::Horizontalno, 125.0f, horpomeraj * 3.0f, false, -1);
+			Neprijatelj* zmijica1 = new Neprijatelj(vec2(k4p.x+horpomeraj*12.0f+horpomeraj/2.0f,k4p.y+verpomeraj*6.0f+verpomeraj/2.0f),vec2(horpomeraj/1.5f,verpomeraj/3.0f),Kretanje::Horizontalno,125.0f,horpomeraj*3.0f, resursi, "teksture/zmija.png",false,1);
+			Neprijatelj* zmijica2 = new Neprijatelj(vec2(k4p.x + horpomeraj * 16.0f -horpomeraj/1.5f, k4p.y + verpomeraj * 7.0f + verpomeraj / 2.0f), vec2(horpomeraj / 1.5f, verpomeraj / 3.0f), Kretanje::Horizontalno, 125.0f, horpomeraj * 3.0f, resursi, "teksture/zmija.png", false, -1);
+			Neprijatelj* zmijica3 = new Neprijatelj(vec2(k4p.x + horpomeraj * 12.0f + horpomeraj / 2.0f, k4p.y + verpomeraj * 8.0f + verpomeraj / 2.0f), vec2(horpomeraj / 1.5f, verpomeraj / 3.0f), Kretanje::Horizontalno, 125.0f, horpomeraj * 3.0f, resursi, "teksture/zmija.png", false, 1);
+			Neprijatelj* zmijica4 = new Neprijatelj(vec2(k4p.x + horpomeraj * 16.0f -horpomeraj/1.5f, k4p.y + verpomeraj * 9.0f + verpomeraj / 2.0f), vec2(horpomeraj / 1.5f, verpomeraj / 3.0f), Kretanje::Horizontalno, 125.0f, horpomeraj * 3.0f, resursi, "teksture/zmija.png", false, -1);
 			k4->dodajObjekat(zmijica1);
 			k4->dodajObjekat(zmijica2);
 			k4->dodajObjekat(zmijica3);
 			k4->dodajObjekat(zmijica4);
-			Neprijatelj* zmijicaGornja1 = new Neprijatelj(vec2(k4p.x+horpomeraj*8,k4p.y+verpomeraj*0.66f),vec2(horpomeraj/1.5f,verpomeraj/3.0f),Kretanje::Horizontalno,135.0f,horpomeraj*4.0f,false,-1);
-			Neprijatelj* zmijicaGornja2 = new Neprijatelj(vec2(k4p.x + horpomeraj * 4, k4p.y +verpomeraj*2.0f+ verpomeraj * 0.4f), vec2(horpomeraj / 1.5f, verpomeraj / 3.0f), Kretanje::Horizontalno, 135.0f, horpomeraj * 2.5f, false, 1);
+			Neprijatelj* zmijicaGornja1 = new Neprijatelj(vec2(k4p.x+horpomeraj*8,k4p.y+verpomeraj*0.66f),vec2(horpomeraj/1.5f,verpomeraj/3.0f),Kretanje::Horizontalno,135.0f,horpomeraj*4.0f, resursi, "teksture/zmija.png",false,-1);
+			Neprijatelj* zmijicaGornja2 = new Neprijatelj(vec2(k4p.x + horpomeraj * 4, k4p.y +verpomeraj*2.0f+ verpomeraj * 0.4f), vec2(horpomeraj / 1.5f, verpomeraj / 3.0f), Kretanje::Horizontalno, 135.0f, horpomeraj * 2.5f, resursi, "teksture/zmija.png", false, 1);
 			k4->dodajObjekat(zmijicaGornja1);
 			k4->dodajObjekat(zmijicaGornja2);
-			Neprijatelj* zmijicaDonja1 = new Neprijatelj(vec2(k4p.x+horpomeraj,k4p.y+verpomeraj*9.0f-verpomeraj/3.0f),vec2(horpomeraj/1.5f,verpomeraj/3.0f),Kretanje::Horizontalno,110.0f,3.0f*horpomeraj,false,1);
+			Neprijatelj* zmijicaDonja1 = new Neprijatelj(vec2(k4p.x+horpomeraj,k4p.y+verpomeraj*9.0f-verpomeraj/3.0f),vec2(horpomeraj/1.5f,verpomeraj/3.0f),Kretanje::Horizontalno,110.0f,3.0f*horpomeraj, resursi, "teksture/zmija.png",false,1);
 			k4->dodajObjekat(zmijicaDonja1);
 
 			//POSLEDNJI sir!!! Najbolje za kraj!

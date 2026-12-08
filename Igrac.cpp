@@ -16,6 +16,7 @@ Igrac::Igrac(vec2 poz, vec2 vel):Objekat(poz, vel){
 	this->naZemlji = false;
 	this->naMerdevinama = false;
 	this->rip = false;
+	this->okrenutLevo = false;
 }
 
 Igrac::Igrac(vec2 poz, vec2 vel, Menadzer* resursi, const std::string& putanjaTeksture) :Objekat(poz, vel) {
@@ -39,6 +40,9 @@ void Igrac::procesInputa(InputHendler* inputi) {
 		ubrzanje.x = -brzinaKretanja;
 	if (inputi->jelSpecDole(GLUT_KEY_RIGHT))
 		ubrzanje.x = brzinaKretanja;
+	//08.12.
+	if (ubrzanje.x < 0.0f) okrenutLevo = true;
+	else if (ubrzanje.x > 0.0f) okrenutLevo = false;
 
 	if (naMerdevinama) {
 		ubrzanje.y = 0.0f;
@@ -99,7 +103,7 @@ void Igrac::setPoz(vec2 novaPoz) {
 
 void Igrac::render(Renderer& renderer){
 	Texture& tex = tekstura ? *tekstura : renderer.getUmetnuTeksturu();
-	renderer.drawSprite(tex, poz , vel, vec3(0.0f,1.0f,0.0f));
+	renderer.drawSprite(tex, poz , vel, vec3(0.0f,1.0f,0.0f), okrenutLevo);
 }
 
 void Igrac::setUbrzanjeY(float v) {

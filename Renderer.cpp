@@ -19,9 +19,10 @@ static const char* vertexShaderSource = R"(
 
     uniform mat4 uModel;
     uniform mat4 uProjection;
+    uniform bool uFlipX; //08.12.2026.
 
     void main() {
-        vTexCoord = aTexCoord;
+        vTexCoord = vec2(uFlipX ? 1.0 - aTexCoord.x : aTexCoord.x, aTexCoord.y); //dodato 08.12. ukoliko flip ture mirroruje hor koordinatu
         gl_Position = uProjection * uModel * vec4(aPosition, 0.0, 1.0);
     }
 )";
@@ -74,7 +75,7 @@ void Renderer::clear() {
     glClear(GL_COLOR_BUFFER_BIT);
 }
 
-void Renderer::drawSprite(Texture& textura,vec2 poz, vec2 vel,vec3 boja) {
+void Renderer::drawSprite(Texture& textura,vec2 poz, vec2 vel,vec3 boja, bool flipX) {
     glUseProgram(shaderProgram);
 
     mat4 model = mat4(1.0f);
@@ -87,7 +88,7 @@ void Renderer::drawSprite(Texture& textura,vec2 poz, vec2 vel,vec3 boja) {
     glUniformMatrix4fv(glGetUniformLocation(shaderProgram, "uModel"), 1, GL_FALSE, value_ptr(model));
     glUniformMatrix4fv(glGetUniformLocation(shaderProgram, "uProjection"), 1, GL_FALSE, value_ptr(projekcija));
     glUniform3f(glGetUniformLocation(shaderProgram, "uColor"), boja.r, boja.g, boja.b); //boje dok ne ubacim teksture
-
+    glUniform1i(glGetUniformLocation(shaderProgram, "uFlipX"), flipX ? 1 : 0);
 
     glActiveTexture(GL_TEXTURE0);
     textura.bind();

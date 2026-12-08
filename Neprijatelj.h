@@ -17,8 +17,10 @@ public:
 	void update(float deltaTime) override;
 	void render(Renderer& renderer) override;
 	void kolizija(Igrac* igrac) override;
-private:
+
 	Kretanje kretanje;
+
+private:
 	bool resetPoz;
 	float brzina;
 	float opseg;

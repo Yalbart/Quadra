@@ -19,6 +19,7 @@ public:
 	void reset(vec2 pocPozicija);
 	bool jelNaZemlji() const;
 	bool jelNaMerdevinama() const;
+	bool okrenutLevo;
 	void setNaZemlji(bool vrednost);
 	void setNaMerdevinama(bool vrednost);
 	void setPoz(vec2 novaPoz);

@@ -140,7 +140,7 @@ void Nivo::ucitajKvadrant() {
 			//bodlje i pomerajuce platforme u 2. i 3. redu
 			else if (i != 15) {
 				if (j == 3)
-					k1->dodajObjekat(new Neprijatelj(vec2(horpomeraj * i, verpomeraj * j), vec2(sk / 16.0f, vk / 12.0f), Kretanje::Horizontalno, 0.0f, 0.0f,resursi,"teksture/kiselina.png"));
+					k1->dodajObjekat(new Neprijatelj(vec2(horpomeraj * i, verpomeraj * j), vec2(sk / 16.0f, vk / 12.0f), Kretanje::Vertikalno, 0.0f, 0.0f,resursi,"teksture/kiselina.png"));
 				if (j == 2) {
 					if (i != 11 && i != 14)
 						k1->dodajObjekat(new Platforma(vec2(horpomeraj * i, verpomeraj * j), vec2(sk / 16.0f, vk / 32.0f), Kretanje::Horizontalno, 25.0f, horpomeraj,1, resursi, "teksture/zemljaq4v.png"));
